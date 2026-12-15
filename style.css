@@ -30,7 +30,7 @@ a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px
 .show{color:var(--gold);font-weight:700;font-size:20px;margin-bottom:.5em}
 .tell p+p,.tell h2+p{margin-top:1em}.tell .note{color:#b9c6e4}
 .player video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}
-.live{margin-top:12px;font-weight:600}.live span{color:#b9c6e4;font-weight:500;margin-left:.6em}
+.live{margin-top:12px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 22px}.live span{color:#b9c6e4;font-weight:500}
 
 .argue{background:var(--gold);color:var(--pine);padding-block:clamp(52px,7vw,104px)}
 .lead{font-size:clamp(18px,1.6vw,22px);margin:.6em 0 1.6em;max-width:36em}

@@ -71,13 +71,13 @@ function eyelids(G,col){
   for(const k of['eyeR','eyeL']){const p=new THREE.Group();p.position.copy(G[k].position);const s=new THREE.Mesh(new THREE.SphereGeometry(1,40,20,0,Math.PI*2,0,Math.PI/2),fm);s.scale.set(.204,.208,.163);s.castShadow=true;s.receiveShadow=true;p.add(s);G.head.add(p);L.push([p,s])}
   return L
 }
-const CAST=window.CAST
+const TALK=window.SCENE=='act1',CAST=window.CAST||TALK
 async function load(){
-  const [buf,tm,bb,wb]=await Promise.all([grab(A.bin),typeof A.timing=='string'?fetch(A.timing).then(r=>r.json()):A.timing,CAST&&grab(A.bea),CAST&&grab(A.winnie)]);TM=tm
+  const [buf,tm,bb,wb]=await Promise.all([grab(A.bin),typeof A.timing=='string'?fetch(A.timing).then(r=>r.json()):A.timing,CAST&&grab(A.bea),CAST&&!TALK&&grab(A.winnie)]);TM=tm
   scene=new THREE.Scene();scene.background=new THREE.Color(0x05080c)
   const tex=await new THREE.TextureLoader().loadAsync(A.lib);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8
   G=build(buf,tex)
-  if(CAST){BEA=build(bb);BEA.lids=eyelids(BEA,[.036,.4,.35]);WIN=build(wb);WIN.lids=eyelids(WIN,[.28,.25,.74]);G.lamp.position.set(.76,0,0);deskFront()}
+  if(CAST){BEA=build(bb);BEA.lids=eyelids(BEA,[.036,.4,.35]);if(wb){WIN=build(wb);WIN.lids=eyelids(WIN,[.28,.25,.74])}G.lamp.position.set(.76,0,0);deskFront()}
   extras();lights()
   R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:!!window.CAP});R.toneMapping=THREE.CustomToneMapping;R.toneMappingExposure=EXPO
   R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap
@@ -134,7 +134,7 @@ function env(tex){
   const bk=new THREE.Mesh(new THREE.PlaneGeometry(10.9,6.1),new THREE.MeshBasicMaterial({map:tex}));bk.position.set(0,.3,-5);s.add(bk)
   const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(s,.02).texture;scene.environmentIntensity=.6
 }
-function size(){const st=$('stage'),w=st.clientWidth,h=st.clientHeight,d=window.CAP?1:Math.min(devicePixelRatio||1,phone?2:1.75);R.setPixelRatio(d);R.setSize(w,h,false);hairU.px.value=0}
+function size(){if(rec)return;const st=$('stage'),w=st.clientWidth,h=st.clientHeight,d=window.CAP?1:Math.min(devicePixelRatio||1,phone?2:1.75);R.setPixelRatio(d);R.setSize(w,h,false);hairU.px.value=0}
 // ---- performance: every pose is worked out from the clock, so it can be scrubbed, replayed or filmed ----
 const track=(k,t)=>{if(t<=k[0][0])return k[0].slice(1);for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],u=ss(a[0],b[0],t);return a.slice(1).map((x,j)=>lerp(x,b[j+1],u))}return k.at(-1).slice(1)}
 //            time, turn, nod, tilt
@@ -156,7 +156,7 @@ function mouth(t){const x=t*50,i=Math.floor(x),c=j=>clamp((TM.mouth.charCodeAt(c
 const _p=V(),_q=V()
 /*CASTCODE*/
 function pose(t){
-  if(CAST)return castPose(t)
+  if(TALK)return talkPose(t);if(CAST)return castPose(t)
   const real=t;if(TM.warp){const K=TM.warp;let i=1;while(i<K.length-1&&t>K[i][0])i++;const a=K[i-1],b=K[i];t=lerp(a[1],b[1],clamp((t-a[0])/(b[0]-a[0]||1)))} // the acting follows the recording
   const w=(f,p)=>Math.sin(t*f+p),m=mouth(real),prev=mouth(real-.09)
   let[y,n,r]=track(HEAD,t);y+=.018*w(.9,1)+.01*w(2.3,0);n+=.012*w(1.3,2);r+=.014*w(.7,4)
@@ -180,17 +180,18 @@ function pose(t){
 let last=null
 function frame(t){
   if(!ready)return;pose(t);R.render(scene,cam)
-  if(CAST)return castOverlay(t)
+  if(TALK)return talkOverlay(t);if(CAST)return castOverlay(t)
   const c=TM.cues.find(c=>t>=c[1]-.05&&t<c[2]+.45),k=c?c[0]:null
   if(k!==last){last=k;$('cap').innerHTML=k?`<b>${LINES[k][0]}</b> ${LINES[k][1]}`:'';$('cap').classList.toggle('on',!!k)}
   const o=ss(TM.title-.1,TM.title+.7,t);$('title').style.opacity=o;$('title').style.transform=`scale(${1.04-.04*o})`
   $('bar').style.width=100*t/TM.dur+'%'
 }
 let raf,fade0=0
-function loop(){frame(audio.currentTime);if(!audio.paused)raf=requestAnimationFrame(loop)}
+function loop(){frame(audio.currentTime);if(rec)paint();if(!audio.paused)raf=requestAnimationFrame(loop)}
 let idle0=performance.now()
 function start(){audio.currentTime=0;$('play').hidden=true;audio.play();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 $('play').onclick=start;$('c').onclick=()=>{if(!$('play').hidden)return;if(audio.paused){audio.play();loop()}else audio.pause()}
 audio.onended=()=>{$('play').hidden=false;$('playt').textContent='Play again'}
 window.seek=t=>frame(t);window.isReady=()=>ready
+/*RECORD*/
 load().catch(e=>{$('load').textContent='This scene could not load: '+e.message})

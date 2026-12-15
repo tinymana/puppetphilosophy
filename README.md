@@ -18,6 +18,7 @@ For a custom domain, add it on the same page, then change the `og:image` address
 | `questions.js` | The ten questions and their dialogue. Add an entry and the page picks it up. |
 | `media/` | Videos, portraits and logo |
 | `stage/cold-open/` | The opening scene, drawn live in 3D |
+| `stage/act-one/` | Act one, Otis and Bea at the desk, live in 3D |
 | `stage/cast/` | The silent cast scene, drawn live in 3D |
 | `stage/assets/` | Packed puppets, library set, sound and timing |
 | `stage/src/` | Readable source for the stage. `stage/app.js` is built from it. |
@@ -27,6 +28,10 @@ For a custom domain, add it on the same page, then change the `og:image` address
 - **Otis**: charming British opportunist
 - **Bea**: former stage manager, deadpan
 - **Winnie Tally**: consequentialist with an adding machine
+
+## Save an episode as a video
+
+Open a stage page in Chrome on a computer and press **Save video**. It plays the scene once and downloads a 1080p file with captions and sound. Keep the tab in front until it finishes.
 
 ## Run it on your computer
 
