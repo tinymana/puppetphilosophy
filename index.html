@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPN: Puppet Philosophy Network</title>
+<meta name="description" content="Three puppets argue philosophy in a library after closing time. Meet Otis, Bea and Winnie, watch the first scene, and start an argument of your own.">
+<meta property="og:title" content="PPN: Puppet Philosophy Network">
+<meta property="og:description" content="Three puppets argue philosophy in a library after closing time.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c7a3c">
+<link rel="icon" href="media/icon.png"><link rel="apple-touch-icon" href="media/icon.png">
+<link rel="preload" href="fonts/alfa-slab-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#watch">Skip to the show</a>
+<header class="hero">
+  <div class="words">
+    <h1><img src="media/logo.webp" width="900" height="594" alt="PPN, Puppet Philosophy Network"></h1>
+    <p class="line">Big questions.<br>Small hands.</p>
+    <p class="sub">Three puppets argue philosophy in a library after closing time.</p>
+    <p class="acts"><a class="btn" href="#watch">Watch the first scene</a> <a class="btn alt" href="#argue">Start an argument</a></p>
+  </div>
+  <div class="screen">
+    <video id="loop" muted loop playsinline preload="metadata" poster="media/cast-poster.jpg" aria-label="Otis counts his coins, Bea rises from behind the desk, and Winnie pops up waving"><source src="media/cast-loop.mp4" type="video/mp4"></video>
+    <button id="hold" type="button">Pause</button>
+  </div>
+</header>
+
+<main>
+<section class="watch" id="watch">
+  <div class="wrap">
+    <div class="tell">
+      <p class="show">Ethics Court, episode one</p>
+      <h2>Would you lend me twenty dollars?</h2>
+      <p>Otis wants a ukulele. Bea has a twenty. He could promise to pay her back on Friday, and there's only one problem with that plan.</p>
+      <p>Then a neighbor needs the same twenty dollars for her medicine, and the same lie starts to look like a kindness.</p>
+      <p class="note">This is the opening scene. The full episode is in production.</p>
+    </div>
+    <div class="player">
+      <video id="scene" controls playsinline preload="none" poster="media/cold-open.jpg"><source src="media/cold-open.mp4" type="video/mp4"></video>
+      <p class="live"><a href="stage/cold-open/">Play it in live 3D</a> <span>Best on a computer</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="argue" id="argue">
+  <div class="wrap">
+    <h2>Start an argument</h2>
+    <p class="lead">Pick a question. Otis and Bea will get you going, and the last line is yours to answer.</p>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+
+<section class="cast" id="cast" aria-labelledby="casth">
+  <h2 id="casth">The cast</h2>
+  <div class="trio">
+    <article class="otis"><div><h3>Otis</h3><p>Finds a principle just when he needs a favor. Will defend anything before breakfast and half of it after.</p></div><img src="media/otis.webp" width="584" height="808" loading="lazy" alt="Otis, an orange puppet with wild white hair, round green glasses, a green bow tie and a brown tweed jacket"></article>
+    <article class="bea"><div><h3>Bea</h3><p>Used to run the stage and now runs the argument. Always asks who the theory left out.</p></div><img src="media/bea.webp" width="459" height="879" loading="lazy" alt="Bea, a teal puppet with piled plum curls, a stage manager's headset and a red jacket"></article>
+    <article class="winnie"><div><h3>Winnie Tally</h3><p>Lives under the desk with an adding machine. Judges every choice by what comes of it.</p></div><img src="media/winnie.webp" width="539" height="901" loading="lazy" alt="Winnie Tally, a lilac puppet with ginger curls, freckles, a striped yellow jumper and blue dungarees"></article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="media/logo.webp" width="900" height="594" alt="" loading="lazy">
+    <p>The puppets paraphrase philosophers and never quote them. Every question lists what to read if you want the real thing.</p>
+    <p>A puppet comedy from Tiny Mana Studios.</p>
+  </div>
+</footer>
+<script src="questions.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
