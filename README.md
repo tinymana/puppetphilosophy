@@ -8,7 +8,7 @@ Three puppets argue philosophy in a library after closing time. This repo holds 
 2. Under **Build and deployment**, choose **Deploy from a branch**, then **main** and **/ (root)**, and save.
 3. After a minute or two the site is at https://tinymana.github.io/puppetphilosophy/
 
-For a custom domain, add it on the same page, then set `og:image` in `index.html` to the full web address of `media/share.jpg` so link previews show the cast.
+For a custom domain, add it on the same page, then change the `og:image` address in `index.html` to match so link previews still show the cast.
 
 ## What's here
 
