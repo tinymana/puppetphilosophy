@@ -61,9 +61,9 @@ function build(buf,tex){ // one packed model in, its jointed groups out
     g.setIndex(new THREE.BufferAttribute(arr(e.wide?Uint32Array:Uint16Array,e.ix,e.i),1))
     if(e.g=='backdrop'){g.setAttribute('uv',new THREE.BufferAttribute(arr(Float32Array,e.uv,e.n*2),2));m=plate(tex)}
     else{m=std(d,e.m);fabric(m,d)}
-    const o=new THREE.Mesh(g,m);if(e.g!='backdrop'){o.castShadow=!(e.m=='Silk.001'||e.m=='Jade lamp');o.receiveShadow=true}G[e.g].add(o)
+    const o=new THREE.Mesh(g,m);o.name=e.m;if(e.g!='backdrop'){o.castShadow=!(e.m=='Silk.001'||e.m=='Jade lamp');o.receiveShadow=true}G[e.g].add(o)
   }
-  for(const h of H.hair){const q=H.mats[h.m].ramp,c=YARN[h.m]||[0,1,2].map(i=>Math.min(1,(q[0][i+1]*.35+q.at(-1)[i+1]*.65)*(h.m=='Mulberry boucle'?.95:h.k>2?1.2:1.05)));G[h.g].add(strands(h,arr,c))}
+  for(const h of H.hair){const q=H.mats[h.m].ramp,c=YARN[h.m]||[0,1,2].map(i=>Math.min(1,(q[0][i+1]*.35+q.at(-1)[i+1]*.65)*(h.m=='Mulberry boucle'?.95:h.k>2?1.2:1.05)));const o=strands(h,arr,c);o.name=h.m;G[h.g].add(o)}
   return G
 }
 function eyelids(G,col){
@@ -71,7 +71,7 @@ function eyelids(G,col){
   for(const k of['eyeR','eyeL']){const p=new THREE.Group();p.position.copy(G[k].position);const s=new THREE.Mesh(new THREE.SphereGeometry(1,40,20,0,Math.PI*2,0,Math.PI/2),fm);s.scale.set(.204,.208,.163);s.castShadow=true;s.receiveShadow=true;p.add(s);G.head.add(p);L.push([p,s])}
   return L
 }
-const TALK=window.SCENE=='act1',CAST=window.CAST||TALK
+const TALK=window.SCENE=='act1',PLAY=/^act[23]$/.test(window.SCENE||''),CAST=window.CAST||TALK||PLAY
 async function load(){
   const [buf,tm,bb,wb]=await Promise.all([grab(A.bin),typeof A.timing=='string'?fetch(A.timing).then(r=>r.json()):A.timing,CAST&&grab(A.bea),CAST&&!TALK&&grab(A.winnie)]);TM=tm
   scene=new THREE.Scene();scene.background=new THREE.Color(0x05080c)
@@ -156,7 +156,7 @@ function mouth(t){const x=t*50,i=Math.floor(x),c=j=>clamp((TM.mouth.charCodeAt(c
 const _p=V(),_q=V()
 /*CASTCODE*/
 function pose(t){
-  if(TALK)return talkPose(t);if(CAST)return castPose(t)
+  if(PLAY)return playPose(t);if(TALK)return talkPose(t);if(CAST)return castPose(t)
   const real=t;if(TM.warp){const K=TM.warp;let i=1;while(i<K.length-1&&t>K[i][0])i++;const a=K[i-1],b=K[i];t=lerp(a[1],b[1],clamp((t-a[0])/(b[0]-a[0]||1)))} // the acting follows the recording
   const w=(f,p)=>Math.sin(t*f+p),m=mouth(real),prev=mouth(real-.09)
   let[y,n,r]=track(HEAD,t);y+=.018*w(.9,1)+.01*w(2.3,0);n+=.012*w(1.3,2);r+=.014*w(.7,4)
@@ -180,7 +180,7 @@ function pose(t){
 let last=null
 function frame(t){
   if(!ready)return;pose(t);R.render(scene,cam)
-  if(TALK)return talkOverlay(t);if(CAST)return castOverlay(t)
+  if(PLAY)return playOverlay(t);if(TALK)return talkOverlay(t);if(CAST)return castOverlay(t)
   const c=TM.cues.find(c=>t>=c[1]-.05&&t<c[2]+.45),k=c?c[0]:null
   if(k!==last){last=k;$('cap').innerHTML=k?`<b>${LINES[k][0]}</b> ${LINES[k][1]}`:'';$('cap').classList.toggle('on',!!k)}
   const o=ss(TM.title-.1,TM.title+.7,t);$('title').style.opacity=o;$('title').style.transform=`scale(${1.04-.04*o})`
@@ -191,7 +191,7 @@ function loop(){frame(audio.currentTime);if(rec)paint();if(!audio.paused)raf=req
 let idle0=performance.now()
 function start(){audio.currentTime=0;$('play').hidden=true;audio.play();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 $('play').onclick=start;$('c').onclick=()=>{if(!$('play').hidden)return;if(audio.paused){audio.play();loop()}else audio.pause()}
-audio.onended=()=>{$('play').hidden=false;$('playt').textContent='Play again'}
+audio.onended=()=>{if($('next'))$('next').hidden=false;$('play').hidden=false;$('playt').textContent='Play again'}
 window.seek=t=>frame(t);window.isReady=()=>ready
 /*RECORD*/
 load().catch(e=>{$('load').textContent='This scene could not load: '+e.message})

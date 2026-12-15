@@ -23,12 +23,12 @@ function direct(){
   face('bea',E+.35,'c',.06,0);face('otis',E+.1,'o',.02,.04);face('otis',E+1.9,'c',.03,-.05);K.otis.h.push([E+2.55,0,.03,-.05],[E+2.8,-.5,.06,.03]);K.otis.z.push([E+2.5,0,0],[E+2.58,-.75,-.15],[E+3.4,-.45,-.15]);cuts.push([E+2.42,'otis'])
   const fix=a=>a.sort((x,y)=>x[0]-y[0]);for(const w in K)for(const k of['h','z','g','l'])fix(K[w][k]);cuts.sort((a,b)=>a[0]-b[0]);return{K,cuts,E,bill:C[30]}
 }
-function makeBill(){
+function makeBill(stache=true){
   const c=document.createElement('canvas');c.width=640;c.height=290;const x=c.getContext('2d');x.fillStyle='#dfe6c4';x.fillRect(0,0,640,290);x.strokeStyle='#2c5a34';x.lineWidth=9;x.strokeRect(14,14,612,262);x.lineWidth=2;x.strokeRect(26,26,588,238)
   x.fillStyle='#2c5a34';x.font='62px Slab,Georgia,serif';x.textAlign='center';for(const[a,b]of[[84,92],[556,92],[84,242],[556,242]])x.fillText('20',a,b)
   x.beginPath();x.ellipse(320,146,104,112,0,0,7);x.fillStyle='#c6d2a6';x.fill();x.lineWidth=5;x.stroke()
   x.fillStyle='#5d8560';x.beginPath();x.ellipse(320,246,74,40,0,Math.PI,0);x.fill();x.fillStyle='#7fa37c';x.beginPath();x.ellipse(320,146,62,66,0,0,7);x.fill();x.fillStyle='#e6ecd2';for(const a of[296,344]){x.beginPath();x.ellipse(a,118,17,21,0,0,7);x.fill()}x.fillStyle='#16361d';for(const a of[300,348]){x.beginPath();x.arc(a,121,7,0,7);x.fill()}x.fillStyle='#4f7a55';x.beginPath();x.arc(320,146,17,0,7);x.fill()
-  x.strokeStyle='#141414';x.lineCap='round';x.lineWidth=19;for(const s of[-1,1]){x.beginPath();x.moveTo(320+s*4,176);x.bezierCurveTo(320+s*30,156,320+s*58,196,320+s*88,160);x.stroke();x.lineWidth=9;x.beginPath();x.moveTo(320+s*84,164);x.quadraticCurveTo(320+s*112,146,320+s*98,122);x.stroke();x.lineWidth=19}
+  x.strokeStyle='#141414';x.lineCap='round';x.lineWidth=19;if(stache)for(const s of[-1,1]){x.beginPath();x.moveTo(320+s*4,176);x.bezierCurveTo(320+s*30,156,320+s*58,196,320+s*88,160);x.stroke();x.lineWidth=9;x.beginPath();x.moveTo(320+s*84,164);x.quadraticCurveTo(320+s*112,146,320+s*98,122);x.stroke();x.lineWidth=19}
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const g=new THREE.PlaneGeometry(.64,.29,24,4),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.02*Math.sin(p.getX(i)*7)+.015*Math.cos(p.getY(i)*9));g.computeVertexNormals()
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:t,roughness:.85,side:THREE.DoubleSide}));m.castShadow=m.receiveShadow=true;m.position.set(-.10,.29,.26);m.visible=false;BEA.haR.add(m);return m
 }

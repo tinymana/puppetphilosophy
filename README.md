@@ -18,7 +18,9 @@ For a custom domain, add it on the same page, then change the `og:image` address
 | `questions.js` | The ten questions and their dialogue. Add an entry and the page picks it up. |
 | `media/` | Videos, portraits and logo |
 | `stage/cold-open/` | The opening scene, drawn live in 3D |
-| `stage/act-one/` | Act one, Otis and Bea at the desk, live in 3D |
+| `stage/act-one/` | Act one, The ukulele, live in 3D |
+| `stage/act-two/` | Act two, The medicine, live in 3D |
+| `stage/act-three/` | Act three, The gift, and the closing case, live in 3D |
 | `stage/cast/` | The silent cast scene, drawn live in 3D |
 | `stage/assets/` | Packed puppets, library set, sound and timing |
 | `stage/src/` | Readable source for the stage. `stage/app.js` is built from it. |
