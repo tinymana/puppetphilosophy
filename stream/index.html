@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>PPN nonstop</title>
+<!-- For OBS: plays every scene in order, forever, with no clicks. Add new episodes to SCENES. -->
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}iframe.on{visibility:visible}</style>
+</head><body><script>
+const SCENES=['cold-open','act-one','act-two','act-three'],GAP=1500,EARLY=12
+const CSS='body{display:block!important}#stage{width:min(100vw,177.78vh)!important;margin:auto}#save,#next,#play,#bar,#load{display:none!important}'
+const wait=ms=>new Promise(r=>setTimeout(r,ms))
+// load one scene out of sight and wait until its puppets are ready
+async function load(name){
+  const f=document.createElement('iframe');f.allow='autoplay';f.src='../stage/'+name+'/';document.body.append(f)
+  for(let i=0;i<240;i++){await wait(250);const w=f.contentWindow,d=f.contentDocument
+    if(d&&d.head&&d.getElementById('play')&&!d.getElementById('tpn')){const s=d.createElement('style');s.id='tpn';s.textContent=CSS;d.head.append(s);w.dispatchEvent(new w.Event('resize'))}
+    if(w.isReady&&w.isReady())return f}
+  f.remove();throw Error(name+' did not load')
+}
+async function play(f,soon){
+  const d=f.contentDocument,a=d.getElementById('audio');f.contentWindow.dispatchEvent(new f.contentWindow.Event('resize'));f.classList.add('on');d.getElementById('play').click()
+  // a scene that stalls is skipped, so the stream never freezes for good
+  let last=-1,still=0
+  while(!a.ended){await wait(250);if(a.currentTime===last){if(++still>80)break}else{still=0;last=a.currentTime}if(a.duration-a.currentTime<EARLY)soon()}
+}
+// OBS loads this page a few seconds early. Wait until it is on air so the opening isn't missed.
+const onAir=window.obsstudio?new Promise(r=>{addEventListener('obsSourceActiveChanged',e=>e.detail.active&&r());setTimeout(r,12000)}):Promise.resolve()
+;(async()=>{
+  const get=i=>load(SCENES[i%SCENES.length]).catch(e=>(console.warn(e.message),null))
+  let next=get(0)
+  for(let i=0;;i++){
+    const f=await next;next=null;const soon=()=>next=next||get(i+1)
+    if(i===0)await onAir
+    if(f){await play(f,soon);f.classList.remove('on');f.src='about:blank';setTimeout(()=>f.remove(),500)}else await wait(5000)
+    soon();await wait(GAP)
+  }
+})()
+</script></body></html>

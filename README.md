@@ -22,6 +22,7 @@ For a custom domain, add it on the same page, then change the `og:image` address
 | `stage/act-two/` | Act two, The medicine, live in 3D |
 | `stage/act-three/` | Act three, The gift, and the closing case, live in 3D |
 | `stage/cast/` | The silent cast scene, drawn live in 3D |
+| `stream/` | Plays every scene in order, nonstop, with no clicks. For OBS. Add new scenes to `SCENES` |
 | `stage/assets/` | Packed puppets, library set, sound and timing |
 | `stage/src/` | Readable source for the stage. `stage/app.js` is built from it. |
 
